@@ -1,0 +1,15 @@
+**Image Description:** A high-resolution, professionally designed, infographic-style bus timetable for a single route from the "Daejeon Metropolitan City Bus Information System" data (bus_timetable.xlsx.xlsx - 시간표.csv). The focus is on a comprehensive, all-in-one view of the complete schedule for the 110 bus route.
+
+**Layout & Elements:**
+1.  **Header:** A clean banner with the Daejeon City logo, a stylized bus icon, and the main title: "Daejeon City Bus Route 110 Comprehensive Timetable." Below the title, include sub-info: "Origin: [Daejeon Station] ↔ Destination: [Daedeok Research Complex]". Also display: "Interval: [15-20 min]", "Travel Time: [Approx. 60 min (One-Way)]".
+2.  **Main Body:** Divide the area into three clear, labeled vertical columns: "평일" (Weekdays, Mon-Fri), "토요일" (Saturdays), and "휴일" (Sundays/Public Holidays). Use distinct color-coding for each section (e.g., cool blue for weekdays, slightly different blue for Saturdays, warm orange for holidays).
+3.  **Data Grid (Per Column):** Within each column, create two sub-columns: "기점발" (From Origin) and "종점발" (From Destination). Fill these with the "기점발" and "종점발" times from the CSV data for the 110 route, mapping the "요일" column correctly (Weekdays: 평일, ALL, 평일,휴.토; Saturdays: 토요일, ALL, 평일,휴.토; Holidays: 휴일, ALL). The times should be arranged in a clean, multi-row grid, sorted chronologically from early morning to late night.
+4.  **Visual Style:** Use Daejeon City's blue color palette, combined with white backgrounds for the grids. Employ a modern, highly legible Korean font. Use clear lines and subtle icons.
+5.  **Footer:** A subtle band with "Provided by Daejeon Metropolitan City Bus Information System (BIS)" and a placeholder date like "Date of Issuance: [Current Date]" to indicate accuracy. Add a small QR code placeholder.
+
+**Content & Data Mapping (Simulated based on 110 route data):**
+* **Target:** Route 110. Origin: Daejeon Station (대전역). Destination: Daedeok Research Complex (대덕연구단지).
+* **Times:** Populated in the grids based on the actual "순번", "기점발", and "종점발" from the CSV for each day type. The number of rows in the grid should be sufficient to list all departures.
+* **Labels:** All titles, section headers, column headers, and labels must be in clear, correct Korean text: 노선 110번 종합 시간표, 기점, 종점, 배차간격, 편도 운행시간, 평일 (월-금), 토요일, 휴일 (일/공휴일), 기점발, 종점발.
+
+**Final Image Quality:** A clean, accurate, print-ready, high-resolution JPG image (e.g., 3840x2160 pixels, 16:9 ratio) with no noise or distortion, focusing on functional data display and legibility. The style must convey public authority and trust.

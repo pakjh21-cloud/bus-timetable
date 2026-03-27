@@ -1,0 +1,42 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import dataframe_image as dfi  # 설치 필요: pip install dataframe-image
+
+# 엑셀 파일 로드 (시트 여러 개면 sheet_name=None)
+file_path = 'bus_timetable.xlsx'
+xls = pd.ExcelFile(file_path)
+
+for sheet_name in xls.sheet_names:
+    df = pd.read_excel(xls, sheet_name=sheet_name)
+    # A열, T열 컬럼명 인덱스는 상황에 맞게 수정 필요, 예: df.columns[0], df.columns[19]
+    line_col = df.columns[0]  # 노선번호
+    schedule_col = df.columns[19]  # 시간표 구분 (평일, 휴일 등)
+
+    # 결측치 제거 및 필터링
+    df = df.dropna(subset=[line_col, schedule_col])
+
+    # 노선별 그룹화
+    grouped = df.groupby(line_col)
+
+    for line_num, group_data in grouped:
+        # 시간표 유형별 그룹핑
+        schedule_types = group_data[schedule_col].unique()
+        for sched_type in schedule_types:
+            sched_df = group_data[group_data[schedule_col] == sched_type]
+
+            # 이미지 파일명 예: 107번_평일.JPG
+            file_name = f"{line_num}_{sched_type}.jpg"
+
+            # 표 스타일링 없이 간단 이미지 저장
+            # dataframe_image 사용 (더 고급 스타일링 가능)
+            try:
+                dfi.export(sched_df, file_name)
+                print(f"저장 완료: {file_name}")
+            except Exception as e:
+                print(f"이미지 저장 실패: {file_name}, 이유: {e}")
+
+-------------------------------------------------------------------------
+
+대전시 시내버스 총괄시간표를  bus_timetable.xlsx 파일에 줄게
+A열에서 버스노선번호를 찾고 한 노선은 1~3개의 시간표를 가지져. 평일, 휴일, 토요일 또는 평일, 휴. 토 그리고 ALL.
+T열에서 평일, 휴일, 토요일 또는 평일, 휴. 토 그리고 ALL 시간표인지를 찾아서 각 노선.JPG로 출력하는 파이썬프로그램을 작성해 줘.

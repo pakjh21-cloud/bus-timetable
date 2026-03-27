@@ -1,0 +1,6 @@
+"""진입점: 일부 도구/설정이 `python run`처럼 확장자 없는 스크립트를 넘길 때 사용."""
+
+from bus_timetable import main
+
+if __name__ == "__main__":
+    main()
